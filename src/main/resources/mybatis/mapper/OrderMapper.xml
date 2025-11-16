@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.springbucks.repository.mapper.OrderMapper">
+    <!--返回参数-->
+    <resultMap id="OrderResultMap" type="com.example.springbucks.entity.po.Order">
+        <id property="id" column="id"/>
+        <result property="customer" column="customer"/>
+        <result property="state" column="state"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <collection property="items" ofType="com.example.springbucks.entity.po.Coffee">
+            <id property="id" column="item_id"/>
+            <result property="name" column="item_name"/>
+            <result property="price" column="item_price"/>
+            <result property="createTime" column="item_create_time"/>
+            <result property="updateTime" column="item_update_time"/>
+        </collection>
+    </resultMap>
+
+    <!--新增-->
+    <insert id="save" parameterType="com.example.springbucks.entity.po.Order" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_order (customer, state, create_time, update_time)
+        VALUES (#{customer}, #{state}, #{createTime}, #{updateTime})
+    </insert>
+
+    <!--修改-->
+    <update id="update" parameterType="com.example.springbucks.entity.po.Order">
+        UPDATE t_order
+        SET customer = #{customer},
+            state = #{state},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <!--删除-->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_order WHERE id = #{id}
+    </delete>
+
+    <!--根据id查询-->
+    <select id="findById" parameterType="java.lang.Long" resultMap="OrderResultMap">
+        SELECT o.id, o.customer, o.state, o.create_time, o.update_time,
+               c.id AS item_id, c.name AS item_name, c.price AS item_price,
+               c.create_time AS item_create_time, c.update_time AS item_update_time
+        FROM t_order o
+        LEFT JOIN t_order_coffee oc ON o.id = oc.coffee_order_id
+        LEFT JOIN t_coffee c ON oc.items_id = c.id
+        WHERE o.id = #{id}
+    </select>
+
+    <!--根据id查询-->
+    <select id="findByIds" resultMap="OrderResultMap">
+        SELECT o.id, o.customer, o.state, o.create_time, o.update_time,
+               c.id AS item_id, c.name AS item_name, c.price AS item_price,
+               c.create_time AS item_create_time, c.update_time AS item_update_time
+        FROM t_order o
+        LEFT JOIN t_order_coffee oc ON o.id = oc.coffee_order_id
+        LEFT JOIN t_coffee c ON oc.items_id = c.id
+        WHERE o.id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY o.id
+    </select>
+
+    <!--全表查询-->
+    <select id="findAll" resultMap="OrderResultMap">
+        SELECT o.id, o.customer, o.state, o.create_time, o.update_time,
+               c.id AS item_id, c.name AS item_name, c.price AS item_price,
+               c.create_time AS item_create_time, c.update_time AS item_update_time
+        FROM t_order o
+        LEFT JOIN t_order_coffee oc ON o.id = oc.coffee_order_id
+        LEFT JOIN t_coffee c ON oc.items_id = c.id
+        ORDER BY o.id
+    </select>
+
+    <!--新增-->
+    <insert id="insertOrderCoffee">
+        INSERT INTO t_order_coffee (coffee_order_id, items_id)
+        VALUES
+        <foreach collection="coffeeIds" item="coffeeId" separator=",">
+            (#{orderId}, #{coffeeId})
+        </foreach>
+    </insert>
+
+    <!--删除-->
+    <delete id="deleteOrderCoffee" parameterType="java.lang.Long">
+        DELETE FROM t_order_coffee WHERE coffee_order_id = #{orderId}
+    </delete>
+</mapper>

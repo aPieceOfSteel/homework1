@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.springbucks.repository.mapper.CoffeeMapper">
+    <!--新增-->
+    <insert id="save" parameterType="com.example.springbucks.entity.po.Coffee" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_coffee (name, price, create_time, update_time)
+        VALUES (#{name}, #{price}, #{createTime}, #{updateTime})
+    </insert>
+
+    <!--修改-->
+    <update id="update" parameterType="com.example.springbucks.entity.po.Coffee">
+        UPDATE t_coffee
+        SET name = #{name},
+            price = #{price},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <!--删除-->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_coffee WHERE id = #{id}
+    </delete>
+
+    <!--根据id查询-->
+    <select id="findById" parameterType="java.lang.Long" resultType="com.example.springbucks.entity.po.Coffee">
+        SELECT id, name, price, create_time, update_time
+        FROM t_coffee
+        WHERE id = #{id}
+    </select>
+
+    <!--根据id查询-->
+    <select id="findByIds" resultType="com.example.springbucks.entity.po.Coffee">
+        SELECT id, name, price, create_time, update_time
+        FROM t_coffee
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <!--全表查询-->
+    <select id="findAll" resultType="com.example.springbucks.entity.po.Coffee">
+        SELECT id, name, price, create_time, update_time
+        FROM t_coffee
+        ORDER BY id
+    </select>
+</mapper>
