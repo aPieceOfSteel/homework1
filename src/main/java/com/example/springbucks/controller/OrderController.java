@@ -29,7 +29,7 @@ public class OrderController {
     }
 
     /**
-     * 创建订单信息
+     * 创建订单
      *
      * @param customer customer
      * @param coffeeIds coffeeIds
