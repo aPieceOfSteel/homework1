@@ -9,9 +9,9 @@
         <relativePath/>
     </parent>
     <groupId>com.example</groupId>
-    <artifactId>springbucks</artifactId>
+    <artifactId>springBucks</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>springbucks</name>
+    <name>springBucks</name>
     <description>SpringBucks</description>
     
     <properties>
@@ -95,6 +95,14 @@
             <groupId>redis.clients</groupId>
             <artifactId>jedis</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-xml</artifactId>
         </dependency>
     </dependencies>
     

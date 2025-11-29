@@ -1,6 +1,6 @@
-package com.example.springbucks.service;
+package com.example.springBucks.service;
 
-import com.example.springbucks.entity.po.Coffee;
+import com.example.springBucks.entity.po.Coffee;
 import com.github.pagehelper.PageInfo;
 
 import java.util.List;

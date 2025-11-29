@@ -1,13 +1,14 @@
-package com.example.springbucks.controller;
+package com.example.springBucks.controller;
 
-import com.example.springbucks.entity.po.Order;
-import com.example.springbucks.entity.po.OrderState;
-import com.example.springbucks.service.OrderService;
+import com.example.springBucks.entity.po.Order;
+import com.example.springBucks.entity.po.OrderState;
+import com.example.springBucks.service.OrderService;
 import com.github.pagehelper.PageInfo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -78,11 +79,14 @@ public class OrderController {
      * @param id id
      * @return ResponseEntity
      */
-    @GetMapping("/{id}")
+    @RequestMapping(value = "/{id}", method = RequestMethod.GET, produces = MediaType.APPLICATION_XML_VALUE)
     @Operation(summary = "根据id获取订单")
-    public ResponseEntity<Order> getOrder(@PathVariable Long id) {
+    public ResponseEntity<XmlResponse<Order>> getOrder(@PathVariable Long id) {
         Order order = orderService.getOrder(id);
-        return ResponseEntity.ok(order);
+        // 处理响应为xml格式
+        XmlResponse<Order> response = new XmlResponse<>();
+        response.setData(order);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -91,11 +95,14 @@ public class OrderController {
      * @param ids ids
      * @return ResponseEntity
      */
-    @GetMapping("/batch")
+    @RequestMapping(value = "/batch", method = RequestMethod.GET, produces = MediaType.APPLICATION_XML_VALUE)
     @Operation(summary = "根据id批量获取订单")
-    public ResponseEntity<List<Order>> getOrdersByIds(@RequestParam List<Long> ids) {
+    public ResponseEntity<XmlResponse<Order>> getOrdersByIds(@RequestParam List<Long> ids) {
         List<Order> orders = orderService.getOrdersByIds(ids);
-        return ResponseEntity.ok(orders);
+        // 处理响应为xml格式
+        XmlResponse<Order> response = new XmlResponse<>();
+        response.setDataList(orders);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -105,13 +112,18 @@ public class OrderController {
      * @param pageSize pageSize
      * @return ResponseEntity
      */
-    @GetMapping
+    @RequestMapping(method = RequestMethod.GET, produces = MediaType.APPLICATION_XML_VALUE)
     @Operation(summary = "获取所有订单")
-    public ResponseEntity<PageInfo<Order>> getAllOrders(
+    public ResponseEntity<XmlResponse<Order>> getAllOrders(
             @RequestParam(defaultValue = "1") int pageNum,
             @RequestParam(defaultValue = "10") int pageSize) {
         PageInfo<Order> pageInfo = orderService.getAllOrders(pageNum, pageSize);
-        return ResponseEntity.ok(pageInfo);
+        // 处理响应为xml格式
+        XmlResponse<Order> response = new XmlResponse<>();
+        response.setTotal(pageInfo.getTotal());
+        response.setPages(pageInfo.getPages());
+        response.setDataList(pageInfo.getList());
+        return ResponseEntity.ok(response);
     }
 
     /**

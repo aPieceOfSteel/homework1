@@ -1,4 +1,4 @@
-package com.example.springbucks;
+package com.example.springBucks;
 
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
@@ -9,11 +9,11 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @SpringBootApplication
 @EnableTransactionManagement
 @EnableCaching
-@MapperScan("com.example.springbucks.repository.mapper")
-public class SpringbucksApplication {
+@MapperScan("com.example.springBucks.repository.mapper")
+public class SpringBucksApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(SpringbucksApplication.class, args);
+        SpringApplication.run(SpringBucksApplication.class, args);
     }
 
 }

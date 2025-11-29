@@ -2,15 +2,15 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.springbucks.repository.mapper.OrderMapper">
+<mapper namespace="com.example.springBucks.repository.mapper.OrderMapper">
     <!--返回参数-->
-    <resultMap id="OrderResultMap" type="com.example.springbucks.entity.po.Order">
+    <resultMap id="OrderResultMap" type="com.example.springBucks.entity.po.Order">
         <id property="id" column="id"/>
         <result property="customer" column="customer"/>
         <result property="state" column="state"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
-        <collection property="items" ofType="com.example.springbucks.entity.po.Coffee">
+        <collection property="items" ofType="com.example.springBucks.entity.po.Coffee">
             <id property="id" column="item_id"/>
             <result property="name" column="item_name"/>
             <result property="price" column="item_price"/>
@@ -20,13 +20,13 @@
     </resultMap>
 
     <!--新增-->
-    <insert id="save" parameterType="com.example.springbucks.entity.po.Order" useGeneratedKeys="true" keyProperty="id">
+    <insert id="save" parameterType="com.example.springBucks.entity.po.Order" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO t_order (customer, state, create_time, update_time)
         VALUES (#{customer}, #{state}, #{createTime}, #{updateTime})
     </insert>
 
     <!--修改-->
-    <update id="update" parameterType="com.example.springbucks.entity.po.Order">
+    <update id="update" parameterType="com.example.springBucks.entity.po.Order">
         UPDATE t_order
         SET customer = #{customer},
             state = #{state},

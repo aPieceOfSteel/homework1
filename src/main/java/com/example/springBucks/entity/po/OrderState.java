@@ -1,4 +1,4 @@
-package com.example.springbucks.entity.po;
+package com.example.springBucks.entity.po;
 
 import lombok.Getter;
 

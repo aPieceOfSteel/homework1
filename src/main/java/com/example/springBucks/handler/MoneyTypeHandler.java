@@ -1,4 +1,4 @@
-package com.example.springbucks.handler;
+package com.example.springBucks.handler;
 
 import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;

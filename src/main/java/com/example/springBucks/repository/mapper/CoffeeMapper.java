@@ -1,6 +1,6 @@
-package com.example.springbucks.repository.mapper;
+package com.example.springBucks.repository.mapper;
 
-import com.example.springbucks.entity.po.Coffee;
+import com.example.springBucks.entity.po.Coffee;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

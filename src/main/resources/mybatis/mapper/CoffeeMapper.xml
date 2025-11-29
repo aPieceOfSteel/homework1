@@ -2,15 +2,15 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.springbucks.repository.mapper.CoffeeMapper">
+<mapper namespace="com.example.springBucks.repository.mapper.CoffeeMapper">
     <!--新增-->
-    <insert id="save" parameterType="com.example.springbucks.entity.po.Coffee" useGeneratedKeys="true" keyProperty="id">
+    <insert id="save" parameterType="com.example.springBucks.entity.po.Coffee" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO t_coffee (name, price, create_time, update_time)
         VALUES (#{name}, #{price}, #{createTime}, #{updateTime})
     </insert>
 
     <!--修改-->
-    <update id="update" parameterType="com.example.springbucks.entity.po.Coffee">
+    <update id="update" parameterType="com.example.springBucks.entity.po.Coffee">
         UPDATE t_coffee
         SET name = #{name},
             price = #{price},
@@ -24,14 +24,14 @@
     </delete>
 
     <!--根据id查询-->
-    <select id="findById" parameterType="java.lang.Long" resultType="com.example.springbucks.entity.po.Coffee">
+    <select id="findById" parameterType="java.lang.Long" resultType="com.example.springBucks.entity.po.Coffee">
         SELECT id, name, price, create_time, update_time
         FROM t_coffee
         WHERE id = #{id}
     </select>
 
     <!--根据id查询-->
-    <select id="findByIds" resultType="com.example.springbucks.entity.po.Coffee">
+    <select id="findByIds" resultType="com.example.springBucks.entity.po.Coffee">
         SELECT id, name, price, create_time, update_time
         FROM t_coffee
         WHERE id IN
@@ -41,7 +41,7 @@
     </select>
 
     <!--全表查询-->
-    <select id="findAll" resultType="com.example.springbucks.entity.po.Coffee">
+    <select id="findAll" resultType="com.example.springBucks.entity.po.Coffee">
         SELECT id, name, price, create_time, update_time
         FROM t_coffee
         ORDER BY id

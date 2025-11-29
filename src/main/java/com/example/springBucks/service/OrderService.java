@@ -1,7 +1,7 @@
-package com.example.springbucks.service;
+package com.example.springBucks.service;
 
-import com.example.springbucks.entity.po.Order;
-import com.example.springbucks.entity.po.OrderState;
+import com.example.springBucks.entity.po.Order;
+import com.example.springBucks.entity.po.OrderState;
 import com.github.pagehelper.PageInfo;
 
 import java.util.List;

@@ -12,6 +12,6 @@
     </settings>
     <typeHandlers>
         <typeHandler handler="org.apache.ibatis.type.LocalDateTimeTypeHandler"/>
-        <typeHandler handler="com.example.springbucks.handler.MoneyTypeHandler"/>
+        <typeHandler handler="com.example.springBucks.handler.MoneyTypeHandler"/>
     </typeHandlers>
 </configuration>

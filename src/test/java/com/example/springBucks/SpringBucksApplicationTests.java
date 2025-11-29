@@ -1,10 +1,10 @@
-package com.example.springbucks;
+package com.example.springBucks;
 
-import com.example.springbucks.entity.po.Coffee;
-import com.example.springbucks.entity.po.Order;
-import com.example.springbucks.entity.po.OrderState;
-import com.example.springbucks.service.CoffeeService;
-import com.example.springbucks.service.OrderService;
+import com.example.springBucks.entity.po.Coffee;
+import com.example.springBucks.entity.po.Order;
+import com.example.springBucks.entity.po.OrderState;
+import com.example.springBucks.service.CoffeeService;
+import com.example.springBucks.service.OrderService;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Slf4j
-class SpringbucksApplicationTests {
+class SpringBucksApplicationTests {
 
     @Autowired
     private CoffeeService coffeeService;

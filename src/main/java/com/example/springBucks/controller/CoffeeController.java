@@ -1,12 +1,13 @@
-package com.example.springbucks.controller;
+package com.example.springBucks.controller;
 
-import com.example.springbucks.entity.po.Coffee;
-import com.example.springbucks.service.CoffeeService;
+import com.example.springBucks.entity.po.Coffee;
+import com.example.springBucks.service.CoffeeService;
 import com.github.pagehelper.PageInfo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -74,7 +75,7 @@ public class CoffeeController {
      * @param id id
      * @return ResponseEntity
      */
-    @GetMapping("/{id}")
+    @RequestMapping(value = "/{id}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "根据id获取咖啡")
     public ResponseEntity<Coffee> getCoffee(@PathVariable Long id) {
         Coffee coffee = coffeeService.getCoffee(id);
@@ -87,7 +88,7 @@ public class CoffeeController {
      * @param ids ids
      * @return ResponseEntity
      */
-    @GetMapping("/batch")
+    @RequestMapping(value = "/batch", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "根据id批量获取咖啡")
     public ResponseEntity<List<Coffee>> getCoffeesByIds(@RequestParam List<Long> ids) {
         List<Coffee> coffees = coffeeService.getCoffeesByIds(ids);
@@ -101,7 +102,7 @@ public class CoffeeController {
      * @param pageSize pageSize
      * @return ResponseEntity
      */
-    @GetMapping
+    @RequestMapping(method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "获取所有咖啡")
     public ResponseEntity<PageInfo<Coffee>> getAllCoffees(
             @RequestParam(defaultValue = "1") int pageNum,

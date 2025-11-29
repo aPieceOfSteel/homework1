@@ -1,6 +1,6 @@
-package com.example.springbucks.repository.mapper;
+package com.example.springBucks.repository.mapper;
 
-import com.example.springbucks.entity.po.Order;
+import com.example.springBucks.entity.po.Order;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
